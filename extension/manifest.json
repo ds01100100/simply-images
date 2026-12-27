@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Lupa para Google Imágenes",
+  "description": "Abre las fotos en grande y recorre los resultados con las flechas. Sin precargas ni seguimiento.",
+  "version": "1.0.0",
+  "icons": { "48": "lupa.svg", "96": "lupa.svg" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lupa-images@local.invalid",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "content_scripts": [{
+    "matches": [
+      "https://www.google.com/search?udm=2*",
+      "https://www.google.com/search?*&udm=2*",
+      "https://www.google.com/search?tbm=isch*",
+      "https://www.google.com/search?*&tbm=isch*",
+      "https://www.google.es/search?udm=2*",
+      "https://www.google.es/search?*&udm=2*",
+      "https://www.google.es/search?tbm=isch*",
+      "https://www.google.es/search?*&tbm=isch*"
+    ],
+    "js": ["results.js", "viewer.js"],
+    "css": ["lupa.css"],
+    "run_at": "document_end"
+  }]
+}
