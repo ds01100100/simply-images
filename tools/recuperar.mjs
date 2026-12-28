@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { JwtApiAuth } from './node_modules/web-ext/lib/util/submit-addon.js';
 
 const origin = 'https://addons.mozilla.org';
-const id = 'lupa-images@local.invalid';
+const id = 'simply-images@ds01100100.github.io';
 
 async function main() {
   const [apiKey, apiSecret] = JSON.parse(readFileSync(0, 'utf8'));

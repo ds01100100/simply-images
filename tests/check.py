@@ -100,18 +100,10 @@ def check(f, port):
         test('document.querySelector(".lp-footer").scrollWidth <= document.querySelector(".lp-footer").clientWidth')
 
     signed = len(sys.argv) == 3 and sys.argv[1] == '--firmado'
-    previous = ROOT/'dist/Simply-Images-1.0.1-firmada.xpi'
-    if previous.is_file():
-        assert f.install(previous, temporary=False) == manifest['browser_specific_settings']['gecko']['id']
-        load('q=prueba&udm=2')
-        test('document.querySelector("#simply-images-switch")?.textContent === "Simply Images"')
-        print('Starting with signed Simply Images 1.0.1')
+    assert manifest['browser_specific_settings']['gecko']['id'] == 'simply-images@ds01100100.github.io'
     installed = f.install(sys.argv[2] if signed else build(), temporary=not signed)
     assert installed == manifest['browser_specific_settings']['gecko']['id']
     print('Installed:', installed, 'signed' if signed else 'temporary')
-    if previous.is_file():
-        # No recargar la pestaña entre la instalación y la comprobación.
-        test('document.querySelectorAll("#simply-images-switch").length===1 && document.querySelectorAll("#simply-images-view").length===1 && document.querySelector(".lp-brand svg") && !document.querySelector(".lp-brand strong")')
     for query,host in [('q=prueba','www.google.com'), ('udm=20','www.google.es'),('udm=2','other.example'),('q=prueba&tbm=vid','www.google.com')]:
         load(query,host)
         test('document.images.length===6 && !document.querySelector("#simply-images-switch")')

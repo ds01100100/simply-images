@@ -6,7 +6,7 @@
   "icons": { "48": "icon.svg", "96": "icon.svg" },
   "browser_specific_settings": {
     "gecko": {
-      "id": "lupa-images@local.invalid",
+      "id": "simply-images@ds01100100.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["none"] }
     }

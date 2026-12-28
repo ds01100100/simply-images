@@ -11,11 +11,12 @@ from zipfile import ZipFile, BadZipFile
 
 from build import EXT, FILES, ROOT, TARGET, build, manifest
 
-ID = 'lupa-images@local.invalid'
+ID = 'simply-images@ds01100100.github.io'
 WEB_EXT = ROOT / 'tools/node_modules/web-ext/bin/web-ext.js'
 NODE = shutil.which('node') or Path.home()/'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node'
 SIGNED = TARGET.with_name(TARGET.stem + '-firmada.xpi')
-ATTRS = {'extension': ID, 'servicio': 'addons.mozilla.org'}
+# La clave del llavero es local e independiente del ID firmado.
+ATTRS = {'extension': 'lupa-images@local.invalid', 'servicio': 'addons.mozilla.org'}
 
 
 def keyring(store=False):
