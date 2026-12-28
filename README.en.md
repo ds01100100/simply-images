@@ -8,7 +8,7 @@
 
 Open a Google Images result and browse with the arrow keys without losing your place. The grid blurs behind the photo and the controls sit on translucent panels.
 
-[**Download Simply Images 1.0.1 for Firefox**](https://github.com/ds01100100/simply-images/releases/download/v1.0.1/Simply-Images-1.0.1-firmada.xpi)
+[**Download Simply Images 1.0.2 for Firefox**](https://github.com/ds01100100/simply-images/releases/download/v1.0.2/Simply-Images-1.0.2-firmada.xpi)
 
 ![An alpine landscape over the blurred results grid](docs/desktop.png)
 
@@ -18,7 +18,7 @@ Open a Google Images result and browse with the arrow keys without losing your p
 
 Download the signed XPI. In desktop Firefox, open `about:addons`, click the gear and select **Install Add-on From File…**. Choose the XPI, confirm and reload [Google Images](https://www.google.com/imghp).
 
-You can install it directly over Lupa 1.0.0. The extension ID is unchanged. Mozilla signs the extension for unlisted distribution. Install [future releases](https://github.com/ds01100100/simply-images/releases/latest) manually.
+Mozilla signs the extension for unlisted distribution. Install [future releases](https://github.com/ds01100100/simply-images/releases/latest) manually.
 
 ## Controls
 
@@ -29,6 +29,7 @@ You can install it directly over Lupa 1.0.0. The extension ID is unchanged. Mozi
 | Pan | Drag while zoomed |
 | Fit | 0 or click the zoom percentage |
 | Full screen / info / close | F / I / Esc |
+| Close with the mouse | Click the photo or background |
 | Copy or save | Right-click the image |
 
 **Abrir imagen** opens the original and **Visitar** opens its source page. If the original is unavailable or uses HTTP, **Vista previa** indicates that only the thumbnail is available. Click **Simply Images** at the bottom right to restore Google's layout until you reload.

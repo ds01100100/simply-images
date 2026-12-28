@@ -2,6 +2,11 @@
 
 (() => {
   const R = SimplyResults;
+  // Firefox puede conservar el DOM inyectado en pestañas abiertas al actualizar.
+  for (const id of ["simply-images", "lupa"]) {
+    document.querySelectorAll(`body > button#${id}-switch[aria-pressed], body > dialog#${id}-view`)
+      .forEach(node => node.remove());
+  }
   if (!R.active()) return;
 
   const icons = {
@@ -82,7 +87,6 @@
   const bar = el("div", dialog, "bar");
   const brand = el("div", bar, "brand");
   icon(brand, "logo");
-  el("strong", brand, "", "Simply Images");
   const count = el("span", bar, "count");
   const zoomOut = control(bar, "minus", "Alejar (−)", () => zoom(scale / 1.4));
   const reset = el("button", bar, "reset");
@@ -233,6 +237,8 @@
   }
   function finish() {
     if (!dialog.open) return;
+    clearTimeout(closeTimer);
+    drag = null;
     ++serial;
     clearTimeout(retry);
     if (ownFullscreen && document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
@@ -272,15 +278,27 @@
     const b = stage.getBoundingClientRect();
     zoom(scale * (e.deltaY > 0 ? 1/1.2 : 1.2), e.clientX - b.left, e.clientY - b.top);
   }, { passive: false });
-  stage.addEventListener("dblclick", () => zoom(scale > 1 ? 1 : 2));
-  let drag;
+  let drag, closeTimer;
+  // El escenario captura el puntero para distinguir clics de gestos.
+  dialog.addEventListener("click", e => {
+    if (!e.target.closest("button, a") && !stage.contains(e.target)) finish();
+  });
+  const cancelClose = () => clearTimeout(closeTimer);
+  dialog.addEventListener("pointerdown", cancelClose, true);
+  stage.addEventListener("wheel", cancelClose, { passive: true });
+  stage.addEventListener("dblclick", () => {
+    cancelClose();
+    zoom(scale > 1 ? 1 : 2);
+  });
   stage.addEventListener("pointerdown", e => {
     if (e.button !== 0 || !e.isPrimary) return;
     drag = { x: e.clientX, y: e.clientY, left: stage.scrollLeft, top: stage.scrollTop, blank: e.target === stage };
     stage.setPointerCapture(e.pointerId);
   });
   stage.addEventListener("pointermove", e => {
-    if (!drag || !e.isPrimary || scale === 1) return;
+    if (!drag || !e.isPrimary) return;
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) >= 5) drag.moved = true;
+    if (scale === 1) return;
     stage.scrollLeft = drag.left + drag.x - e.clientX;
     stage.scrollTop = drag.top + drag.y - e.clientY;
   });
@@ -288,10 +306,13 @@
   stage.addEventListener("pointerup", e => {
     if (!drag || !e.isPrimary) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    const { blank } = drag;
+    const { blank, moved } = drag;
     drag = null;
     if (scale === 1 && Math.abs(dx) > 55 && Math.abs(dx) > 1.5 * Math.abs(dy)) move(dx > 0 ? -1 : 1);
-    else if (blank && Math.hypot(dx, dy) < 5) finish();
+    else if (!moved && Math.hypot(dx, dy) < 5) {
+      if (blank) finish();
+      else closeTimer = setTimeout(finish, 350);
+    }
   });
 
   window.addEventListener("keydown", e => {
@@ -301,6 +322,7 @@
       ["i", details], ["f", fullscreen], ["+", () => zoom(scale * 1.4)],
       ["=", () => zoom(scale * 1.4)], ["-", () => zoom(scale / 1.4)], ["0", () => zoom(1)]
     ]);
+    cancelClose();
     const fn = actions.get(e.key.toLowerCase());
     if (fn) { e.preventDefault(); e.stopImmediatePropagation(); fn(); }
   }, true);

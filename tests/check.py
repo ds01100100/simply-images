@@ -75,6 +75,14 @@ def check(f, port):
         f.call('WebDriver:ElementClick', {'id':next(iter(item.values()))})
         time.sleep(.15)
 
+    def tap(x, y, times=1):
+        f.call('WebDriver:PerformActions', {'actions':[{
+            'id':'tap', 'type':'pointer', 'parameters':{'pointerType':'mouse'},
+            'actions':[{'type':'pointerMove','x':x,'y':y}] + [
+                {'type':'pointerDown','button':0}, {'type':'pointerUp','button':0}
+            ] * times
+        }]})
+
     def key(value):
         f.call('WebDriver:PerformActions', {'actions':[{'id':'keyboard','type':'key','actions':[{'type':'keyDown','value':value},{'type':'keyUp','value':value}]}]})
         time.sleep(.15)
@@ -86,17 +94,24 @@ def check(f, port):
         assert f.js('return innerWidth') == size
 
     def layout():
-        test('[...document.querySelectorAll("#simply-images-view button, #simply-images-view a")].every(n=>{const b=n.getBoundingClientRect();return b.width===0||(b.x>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight&&b.height>=44&&b.width>=44)})')
+        test('document.querySelector(".lp-brand svg").getBoundingClientRect().width > 0')
+        test('document.querySelector(".lp-bar").scrollWidth <= document.querySelector(".lp-bar").clientWidth')
+        test('[...document.querySelectorAll("#simply-images-view button, #simply-images-view a")].every(n=>{const b=n.getBoundingClientRect();return b.width===0||(b.x>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight&&b.height>=(matchMedia("(min-width:761px) and (not (pointer:coarse))").matches?34:44)&&b.width>=36)})')
         test('document.querySelector(".lp-footer").scrollWidth <= document.querySelector(".lp-footer").clientWidth')
 
     signed = len(sys.argv) == 3 and sys.argv[1] == '--firmado'
-    previous = ROOT/'dist/Lupa-1.0.0-firmada.xpi'
-    if signed and previous.is_file():
+    previous = ROOT/'dist/Simply-Images-1.0.1-firmada.xpi'
+    if previous.is_file():
         assert f.install(previous, temporary=False) == manifest['browser_specific_settings']['gecko']['id']
-        print('Testing upgrade from Lupa 1.0.0')
+        load('q=prueba&udm=2')
+        test('document.querySelector("#simply-images-switch")?.textContent === "Simply Images"')
+        print('Starting with signed Simply Images 1.0.1')
     installed = f.install(sys.argv[2] if signed else build(), temporary=not signed)
     assert installed == manifest['browser_specific_settings']['gecko']['id']
     print('Installed:', installed, 'signed' if signed else 'temporary')
+    if previous.is_file():
+        # No recargar la pestaña entre la instalación y la comprobación.
+        test('document.querySelectorAll("#simply-images-switch").length===1 && document.querySelectorAll("#simply-images-view").length===1 && document.querySelector(".lp-brand svg") && !document.querySelector(".lp-brand strong")')
     for query,host in [('q=prueba','www.google.com'), ('udm=20','www.google.es'),('udm=2','other.example'),('q=prueba&tbm=vid','www.google.com')]:
         load(query,host)
         test('document.images.length===6 && !document.querySelector("#simply-images-switch")')
@@ -114,9 +129,23 @@ def check(f, port):
     test('document.querySelector(".lp-footer .lp-external").href.endsWith("/origen")')
     test('new URL(document.querySelector(".lp-lens").href).searchParams.get("url").endsWith("/foto0")')
     layout()
-    test('document.querySelector(".lp-brand strong").textContent === "Simply Images"')
+    test('document.querySelector(".lp-brand").textContent === "" && document.querySelector(".lp-brand svg").getBoundingClientRect().width > 0')
     test('getComputedStyle(document.querySelector("dialog")).backgroundColor === "rgba(0, 0, 0, 0)"')
     f.screenshot(ROOT/'work/desktop.png')
+    test('document.querySelector(".lp-bar").offsetHeight === document.querySelector(".lp-footer").offsetHeight')
+    test('getComputedStyle(document.querySelector(".lp-close")).backgroundColor === "rgba(0, 0, 0, 0)"')
+    print('Bar, photo, footer', f.js('return [".lp-bar",".lp-stage img",".lp-footer"].map(s=>document.querySelector(s).offsetHeight)'))
+    test('document.querySelector(".lp-stage img").offsetHeight >= 610')
+    for x,y in [(25,120), (85,120), (640,20), (260,706), (640,350)]:
+        tap(x,y)
+        test('!document.querySelector("dialog").open')
+        click('main img')
+        test('document.querySelector(".lp-details").textContent.includes("1400 × 850")')
+    tap(640,350,2)
+    time.sleep(.45)
+    test('document.querySelector("dialog").open && document.querySelector(".lp-reset").textContent==="200%"')
+    key('0')
+    print('Margins, bars, image and double click OK')
     key('\ue014')
     test('document.querySelector(".lp-details").textContent.includes("640 × 960")')
     click('.lp-plus')
@@ -195,7 +224,7 @@ if __name__ == '__main__':
                 with Firefox(profile) as restarted:
                     restarted.goto(f'https://www.google.com:{srv.server_port}/search?q=prueba&udm=2')
                     for _ in range(40):
-                        if restarted.js('return document.querySelectorAll("[data-simply-images-card]").length === 6'):
+                        if restarted.js('return document.querySelectorAll("[data-simply-images-card]").length === 6 && document.querySelector(".lp-brand svg") && !document.querySelector(".lp-brand strong")'):
                             break
                         time.sleep(.1)
                     else:

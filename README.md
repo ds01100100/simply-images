@@ -8,7 +8,7 @@ Español · [English](README.en.md)
 
 Abre una foto de Google Imágenes y recorre el resto con las flechas sin perder tu posición. El mosaico se desenfoca detrás de la imagen y los controles flotan sobre un fondo translúcido.
 
-[**Descargar Simply Images 1.0.1 para Firefox**](https://github.com/ds01100100/simply-images/releases/download/v1.0.1/Simply-Images-1.0.1-firmada.xpi)
+[**Descargar Simply Images 1.0.2 para Firefox**](https://github.com/ds01100100/simply-images/releases/download/v1.0.2/Simply-Images-1.0.2-firmada.xpi)
 
 ![Visor con el mosaico desenfocado detrás de un paisaje alpino](docs/desktop.png)
 
@@ -20,7 +20,7 @@ Abre una foto de Google Imágenes y recorre el resto con las flechas sin perder 
 2. En Firefox de escritorio abre `about:addons`, pulsa el engranaje y elige **Instalar complemento desde archivo…**.
 3. Selecciona el archivo XPI, confirma y recarga las pestañas de [Google Imágenes](https://www.google.com/imghp).
 
-¿Ya tienes Lupa 1.0.0? Instala el archivo encima. Simply Images conserva el identificador de Lupa. Las [actualizaciones](https://github.com/ds01100100/simply-images/releases/latest) son manuales. Mozilla firma el complemento sin listarlo en su tienda.
+Las [actualizaciones](https://github.com/ds01100100/simply-images/releases/latest) son manuales. Mozilla firma el complemento sin listarlo en su tienda.
 
 Pulsa **Simply Images** abajo a la derecha para recuperar la vista de Google en esa pestaña hasta que recargues la página.
 
@@ -34,7 +34,7 @@ Pulsa **Simply Images** abajo a la derecha para recuperar la vista de Google en 
 | Ampliar y reducir | Rueda, +, − o doble clic |
 | Mover la foto ampliada | Arrastrar |
 | Volver a ajustar | 0 o porcentaje de zoom |
-| Cerrar | Esc o botón de cierre |
+| Cerrar | Esc, botón de cierre o clic en la foto o el fondo |
 | Copiar o guardar la foto visible | Botón derecho sobre la foto y menú de Firefox |
 
 **Abrir imagen** abre la dirección original y **Visitar** abre su página. El icono de enlace copia la dirección. El de Lens envía la URL de la foto a Google Lens al pulsarlo. Los controles que requieren un enlace solo aparecen si está disponible.
