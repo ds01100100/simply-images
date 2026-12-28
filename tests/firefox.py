@@ -30,7 +30,7 @@ class Firefox:
         prefs['toolkit.legacyUserProfileCustomizations.stylesheets'] = True
         (profile/'chrome').mkdir(exist_ok=True)
         (profile/'chrome/userChrome.css').write_text(':root, #main-window { min-width: 0 !important; }')
-        prefs['network.dns.localDomains'] = 'www.google.com,www.google.es,images.example,other.example'
+        prefs['network.dns.localDomains'] = 'www.google.com,www.google.es,www.google.fr,www.google.co.jp,www.google.com.br,www.google.cat,www.google.com.example,images.example,other.example'
         (profile/'user.js').write_text(''.join(f'user_pref("{k}", {json.dumps(v)});\n' for k,v in prefs.items()))
         self.proc = subprocess.Popen(['firefox-esr','-headless','-no-remote','-profile',str(profile),'-marionette','about:blank'], stdout=subprocess.DEVNULL)
         for _ in range(120):

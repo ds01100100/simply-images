@@ -11,6 +11,14 @@ import build
 
 
 class Paquetes(unittest.TestCase):
+    def test_dominios_de_imagenes(self):
+        matches = build.manifest['content_scripts'][0]['matches']
+        hosts = {'www.google.com', 'www.google.es'}
+        self.assertCountEqual(matches, [
+            f'https://{host}/search?{prefix}{query}*'
+            for host in hosts for prefix in ('', '*&') for query in ('udm=2', 'tbm=isch')
+        ])
+
     def test_chrome_y_firefox(self):
         try:
             import gi

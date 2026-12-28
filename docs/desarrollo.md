@@ -11,11 +11,11 @@ En `chrome://extensions/`, activa **Modo de desarrollador**, pulsa **Cargar desc
 ## Firefox de escritorio
 
 1. Escribe `about:debugging#/runtime/this-firefox` en la barra de direcciones.
-2. Pulsa **Cargar complemento temporal…** y selecciona `dist/Simply-Images-1.0.3.xpi`. También puedes seleccionar `extension/manifest.json` si estás editando el código.
+2. Pulsa **Cargar complemento temporal…** y selecciona `dist/Simply-Images-1.1.0.xpi`. También puedes seleccionar `extension/manifest.json` si estás editando el código.
 3. Abre [Google Imágenes](https://www.google.com/imghp) y haz una búsqueda. Si ya tenías resultados abiertos, recarga la pestaña.
 4. Pulsa una foto. El botón **Simply Images** de la esquina inferior derecha permite recuperar la vista de Google en esa pestaña. La preferencia se restablece al recargar.
 
-La [instalación temporal](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) termina al reiniciar el navegador. El archivo `dist/Simply-Images-1.0.3.xpi` generado por `build.py` está sin firmar. Para instalarlo de forma permanente en Firefox estándar hace falta la [firma de Mozilla](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/), que admite distribución privada.
+La [instalación temporal](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) termina al reiniciar el navegador. El archivo `dist/Simply-Images-1.1.0.xpi` generado por `build.py` está sin firmar. Para instalarlo de forma permanente en Firefox estándar hace falta la [firma de Mozilla](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/), que admite distribución privada.
 
 ## Desarrollo
 

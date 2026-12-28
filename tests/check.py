@@ -102,7 +102,7 @@ def check(f, port):
             const gaps = [a.top - top, b.right - a.right - bar.clientLeft, b.bottom - a.bottom - bar.clientTop];
             return Math.max(...gaps) - Math.min(...gaps) < 0.5;
         })()""")
-        test('getComputedStyle(document.querySelector(".lp-open")).backgroundColor === (matchMedia("(prefers-color-scheme: dark)").matches ? "rgb(112, 223, 186)" : "rgb(0, 107, 85)")')
+        test('getComputedStyle(document.querySelector(".lp-open")).backgroundColor === (matchMedia("(prefers-color-scheme: dark)").matches ? "rgb(85, 228, 183)" : "rgb(0, 107, 85)")')
         test('document.querySelector(".lp-zoom").getAttribute("role") === "group"')
         test('document.querySelector(".lp-actions").scrollWidth <= document.querySelector(".lp-actions").clientWidth')
         test('document.querySelector(".lp-brand svg").getBoundingClientRect().width > 0')
@@ -124,7 +124,7 @@ def check(f, port):
     if upgrade:
         test('document.querySelectorAll("#simply-images-switch").length === 1 && document.querySelectorAll("#simply-images-view").length === 1 && !!document.querySelector(".lp-zoom")')
         print('Signed upgrade 1.0.2 to 1.0.3 OK with an open tab')
-    for query,host in [('q=prueba','www.google.com'), ('udm=20','www.google.es'),('udm=2','other.example'),('q=prueba&tbm=vid','www.google.com')]:
+    for query,host in [('q=prueba','www.google.com'), ('udm=20','www.google.es'),('udm=2','other.example'), ('udm=2','www.google.com.example'), ('udm=1&tbm=isch','www.google.es'),('q=prueba&tbm=vid','www.google.com')]:
         load(query,host)
         test('document.images.length===6 && !document.querySelector("#simply-images-switch")')
     print('Ordinary searches and unrelated hosts excluded')
@@ -184,6 +184,11 @@ def check(f, port):
     click('#simply-images-switch')
     test('!!document.querySelector("[data-simply-images-card]")')
     print('Navigation, zoom, fullscreen, fallback, switch OK')
+    for host, query in [('www.google.fr', 'udm=2&q=test'), ('www.google.co.jp', 'q=test&udm=2'),
+                        ('www.google.com.br', 'q=test&tbm=isch'), ('www.google.cat', 'tbm=isch')]:
+        load(query, host)
+        test('document.images.length===6 && !document.querySelector("#simply-images-switch")')
+    print('Other Google domains excluded')
     load('tbm=isch&q=prueba','www.google.es')
     width(360)
     click('main img')

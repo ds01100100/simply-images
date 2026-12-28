@@ -2,13 +2,33 @@
 
 # Simply Images
 
-**Google Images, simplified.** · Firefox 140+ · Chrome · [MIT](LICENSE)
+Firefox 140+ · Chrome · [MIT](LICENSE)
 
 Español · [English](README.en.md)
 
-Abre una foto de Google Imágenes y recorre el resto con las flechas sin perder tu posición. El mosaico se desenfoca detrás de la imagen y los controles se adaptan al tema claro u oscuro del navegador.
+## Resumen
 
-**Descargar 1.0.3** · [Firefox (XPI)](https://github.com/ds01100100/simply-images/releases/download/v1.0.3/Simply-Images-1.0.3-firmada.xpi) · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.0.3/Simply-Images-1.0.3-chrome.zip)
+Abre fotos de Google Imágenes en grande y recorre los resultados con las flechas. Sin precargas ni seguimiento.
+
+## Descripción
+
+¿Buscas la foto adecuada entre decenas de resultados? Abre una miniatura y usa las flechas para comparar las imágenes sin ir y venir entre pestañas.
+
+El visor se adapta al tema claro u oscuro de tu navegador.
+
+- Recorre los resultados con ← y → o con los botones laterales.
+- Amplía con la rueda o con doble clic. Arrastra para explorar los detalles y pulsa 0 para ajustar la imagen.
+- Pulsa F para ver a pantalla completa e I para mostrar u ocultar la información.
+- Copia el enlace, visita la página de origen o abre la imagen en otra pestaña.
+- Pulsa Esc o haz clic en el fondo para volver al mosaico.
+
+Simply Images reorganiza las filas compatibles y oculta los bloques de anuncios y búsquedas relacionadas que reconoce. Pulsa Simply Images en la esquina inferior derecha para recuperar la vista de Google hasta que recargues la página.
+
+Funciona en los resultados de imágenes de www.google.com y www.google.es. Al seleccionar una foto, el navegador intenta cargar el original desde el sitio que lo aloja. Si el sitio lo impide, verás la vista previa. Solo si eliges Google Lens se envía a Google la dirección completa de la imagen para buscar coincidencias. Sin cuenta propia ni seguimiento.
+
+Proyecto independiente de código abierto, sin afiliación con Google o Mozilla.
+
+**1.1.0** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0-chrome.zip) · [Firefox (XPI temporal)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0.xpi) · [Política de privacidad](https://ds01100100.github.io/simply-images/privacy/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/desktop-dark.png">
@@ -21,11 +41,9 @@ Abre una foto de Google Imágenes y recorre el resto con las flechas sin perder 
 
 ### Firefox
 
-1. Descarga el XPI firmado para Firefox.
-2. En Firefox de escritorio abre `about:addons`, pulsa el engranaje y elige **Instalar complemento desde archivo…**.
-3. Selecciona el archivo XPI, confirma y recarga las pestañas de [Google Imágenes](https://www.google.com/imghp).
+El XPI de GitHub para la 1.1.0 está sin firmar. Para probarlo, abre `about:debugging#/runtime/this-firefox`, pulsa **Cargar complemento temporal…** y selecciona el XPI. La instalación termina al reiniciar Firefox.
 
-Las [actualizaciones](https://github.com/ds01100100/simply-images/releases/latest) son manuales. Mozilla firma el complemento sin listarlo en su tienda.
+Para instalar una versión permanente, descarga la [1.0.3 firmada](https://github.com/ds01100100/simply-images/releases/tag/v1.0.3) desde GitHub y usa **Instalar complemento desde archivo…** en `about:addons`.
 
 ### Chrome
 
@@ -36,8 +54,6 @@ Las [actualizaciones](https://github.com/ds01100100/simply-images/releases/lates
 Para actualizar, sustituye los archivos en esa misma carpeta y pulsa **Recargar** en la tarjeta de Simply Images.
 
 ## Controles
-
-Pulsa **Simply Images** abajo a la derecha para recuperar la vista de Google en esa pestaña hasta que recargues la página.
 
 | Acción | Control |
 |---|---|
@@ -52,7 +68,7 @@ Pulsa **Simply Images** abajo a la derecha para recuperar la vista de Google en 
 
 **Abrir imagen** abre la dirección original y **Visitar** abre su página. El icono de enlace copia la dirección. El de Lens envía la URL de la foto a Google Lens al pulsarlo. Los controles que requieren un enlace solo aparecen si está disponible.
 
-La extensión ordena las filas compatibles en cuadrícula y oculta los anuncios y las búsquedas relacionadas que reconoce. Conserva la disposición de Google en grupos mixtos. Si Google no proporciona el enlace, es HTTP o el servidor rechaza la carga, se mantiene la miniatura con el aviso **Vista previa**. Si solo se ve la miniatura, el menú contextual copia o guarda esa resolución.
+La extensión conserva la disposición de Google en grupos mixtos. Si Google no proporciona el enlace, es HTTP o el servidor rechaza la carga, se mantiene la miniatura con el aviso **Vista previa**. Si solo se ve la miniatura, el menú contextual copia o guarda esa resolución.
 
 ## Privacidad
 
@@ -64,5 +80,3 @@ La extensión ordena las filas compatibles en cuadrícula y oculta los anuncios 
 ## Proyecto
 
 [Desarrollo, pruebas y firma](docs/desarrollo.md) · [Licencia MIT](LICENSE)
-
-Proyecto independiente, sin afiliación con Google ni Mozilla.

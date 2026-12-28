@@ -2,13 +2,33 @@
 
 # Simply Images
 
-**Google Images, simplified.** · Firefox 140+ · Chrome · [MIT](LICENSE)
+Firefox 140+ · Chrome · [MIT](LICENSE)
 
 [Español](README.md) · English
 
-Open a Google Images result and browse with the arrow keys without losing your place. The grid blurs behind the photo and the controls follow your browser’s light or dark theme. The interface is in Spanish.
+## Summary
 
-**Download 1.0.3** · [Firefox (XPI)](https://github.com/ds01100100/simply-images/releases/download/v1.0.3/Simply-Images-1.0.3-firmada.xpi) · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.0.3/Simply-Images-1.0.3-chrome.zip)
+Open Google Images results in a larger viewer and browse with the arrow keys. No preloading of originals or tracking.
+
+## Description
+
+Looking for the right photo among dozens of results? Open a thumbnail and compare images with the arrow keys without switching tabs.
+
+The viewer follows your browser’s light or dark theme. The controls are in Spanish.
+
+- Browse with ← and → or the side buttons.
+- Zoom with the wheel or a double-click. Drag to explore details and press 0 to fit the image.
+- Press F for full screen and I to show or hide image information.
+- Copy the link, visit the source page or open the image in another tab.
+- Press Esc or click the background to return to the grid.
+
+Simply Images rearranges supported rows and hides ad blocks and related searches it recognizes. Select Simply Images in the bottom right corner to restore Google’s view until you reload.
+
+Works on image results at www.google.com and www.google.es. Selecting a photo asks your browser to load the original from its host when available. If the host blocks it, the preview stays visible. Choosing Google Lens sends the full image URL to Google to find matches. No separate account or tracking.
+
+An independent open-source project, unaffiliated with Google or Mozilla.
+
+**1.1.0** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0-chrome.zip) · [Firefox (temporary XPI)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0.xpi) · [Privacy policy](https://ds01100100.github.io/simply-images/privacy/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/desktop-dark.png">
@@ -21,9 +41,9 @@ Open a Google Images result and browse with the arrow keys without losing your p
 
 ### Firefox
 
-Download the signed XPI. In desktop Firefox, open `about:addons`, click the gear and select **Install Add-on From File…**. Choose the XPI, confirm and reload [Google Images](https://www.google.com/imghp).
+The 1.1.0 XPI on GitHub is unsigned. Open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on…** and choose the XPI. This installation ends when Firefox restarts.
 
-Mozilla signs the extension for unlisted distribution. Install [future releases](https://github.com/ds01100100/simply-images/releases/latest) manually.
+For a permanent installation, download the [signed 1.0.3 release](https://github.com/ds01100100/simply-images/releases/tag/v1.0.3) from GitHub and select **Install Add-on From File…** in `about:addons`.
 
 ### Chrome
 
@@ -43,7 +63,7 @@ To update, replace the files in the same folder and click **Reload** on the Simp
 | Close with the mouse | Click the photo or background |
 | Copy or save | Right-click the image |
 
-**Abrir imagen** opens the original and **Visitar** opens its source page. If the original is unavailable or uses HTTP, **Vista previa** indicates that only the thumbnail is available. Click **Simply Images** at the bottom right to restore Google's layout until you reload.
+**Abrir imagen** opens the original and **Visitar** opens its source page. If the original is unavailable or uses HTTP, **Vista previa** indicates that only the thumbnail is available.
 
 ## Privacy
 
@@ -52,5 +72,3 @@ The viewer only runs on HTTPS image searches at `www.google.com/search` and `www
 Opening a photo requests the HTTPS original without a referrer. The source server can see your IP and browser cookie policies apply. Hovering does not preload originals. Clicking Lens sends the image URL to Google Lens.
 
 [Development and signing (Spanish)](docs/desarrollo.md) · [MIT license](LICENSE)
-
-Independent project, unaffiliated with Google or Mozilla.
