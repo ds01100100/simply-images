@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 64 64">
+  <style>@media (prefers-color-scheme: dark) { .grid { fill: #f0fff9 } }</style>
+  <path class="grid" fill="#102b3b" d="M1 7Q1 3 5 3H21Q25 3 25 7V13H19Q11 13 11 21H5Q1 21 1 17ZM27 7Q27 3 31 3H46Q50 3 50 7V13H27ZM1 27Q1 23 5 23H11V43H5Q1 43 1 39Z"/>
+  <path fill="#55e4b7" d="M14 22Q14 16 20 16H57Q63 16 63 22V48Q63 54 57 54H20Q14 54 14 48Z"/>
+  <path fill="#102b3b" d="M32 27A5 5 0 1 1 22 27A5 5 0 1 1 32 27M14 48L24 40Q26 38 28 40L33 44L47 33Q49 31 51 33L63 43V48Q63 54 57 54H20Q14 54 14 48Z"/>
+</svg>

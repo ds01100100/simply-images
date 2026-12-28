@@ -3,3 +3,8 @@
 __pycache__/
 
 /tools/node_modules/
+
+/MEMORY.md
+/TODO.md
+/.env*
+*.xpi

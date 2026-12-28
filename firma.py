@@ -1,4 +1,4 @@
-"""Firma privada de Lupa con la herramienta de Mozilla y el llavero de sesión."""
+"""Firma privada de Simply Images con la herramienta de Mozilla y el llavero de sesión."""
 import argparse
 import json
 import os
@@ -32,7 +32,7 @@ def keyring(store=False):
             return json.loads(value)
         values = []
         for field in ('JWT issuer (emisor)', 'JWT secret (secreto)'):
-            answer = subprocess.run(['kdialog', '--title', 'Lupa · Firma privada de Mozilla',
+            answer = subprocess.run(['kdialog', '--title', 'Simply Images · Firma privada de Mozilla',
                                      '--password', f'Pega el {field} de addons.mozilla.org.\n'
                                      'Se guardará en el llavero del escritorio.'],
                                     capture_output=True, text=True)
@@ -41,9 +41,9 @@ def keyring(store=False):
                 raise SystemExit('Configuración cancelada o incompleta. No se guardó ningún cambio.')
             values.append(data)
         if not Secret.password_store_sync(schema, ATTRS, Secret.COLLECTION_DEFAULT,
-                                          'Lupa · Firma privada de Mozilla', json.dumps(values), None):
+                                          'Simply Images · Firma privada de Mozilla', json.dumps(values), None):
             raise SystemExit('El llavero no guardó las credenciales.')
-        print('Credenciales de Lupa guardadas en el llavero.')
+        print('Credenciales de Simply Images guardadas en el llavero.')
     except GLib.Error:
         raise SystemExit('No se pudo acceder al llavero de la sesión de escritorio.') from None
 
@@ -130,7 +130,7 @@ def recover():
     if result.returncode:
         raise SystemExit(result.returncode)
     with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp)/'lupa.xpi'
+        path = Path(tmp)/'simply-images.xpi'
         path.write_bytes(result.stdout)
         accept(path)
 

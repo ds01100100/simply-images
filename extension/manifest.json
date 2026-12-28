@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Lupa para Google Imágenes",
-  "description": "Abre las fotos en grande y recorre los resultados con las flechas. Sin precargas ni seguimiento.",
-  "version": "1.0.0",
-  "icons": { "48": "lupa.svg", "96": "lupa.svg" },
+  "name": "Simply Images",
+  "description": "Abre fotos de Google Imágenes en grande y recorre los resultados con las flechas. Sin precargas ni seguimiento.",
+  "version": "1.0.1",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
   "browser_specific_settings": {
     "gecko": {
       "id": "lupa-images@local.invalid",
@@ -23,7 +23,7 @@
       "https://www.google.es/search?*&tbm=isch*"
     ],
     "js": ["results.js", "viewer.js"],
-    "css": ["lupa.css"],
+    "css": ["viewer.css"],
     "run_at": "document_end"
   }]
 }

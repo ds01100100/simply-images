@@ -1,11 +1,10 @@
 "use strict";
 
 (() => {
-  const R = LupaResults;
+  const R = SimplyResults;
   if (!R.active()) return;
 
   const icons = {
-    logo: "M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M7 10h6 M10 7v6",
     previous: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", close: "M6 6l12 12M6 18L18 6",
     plus: "M5 12h14M12 5v14", minus: "M5 12h14",
     full: "M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5",
@@ -26,6 +25,22 @@
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
+    if (name === "logo") {
+      svg.setAttribute("viewBox", "0 -4 64 64");
+      svg.setAttribute("class", "lp-mark");
+      for (const [fill, d] of [
+        ["#f0fff9", "M1 7Q1 3 5 3H21Q25 3 25 7V13H19Q11 13 11 21H5Q1 21 1 17ZM27 7Q27 3 31 3H46Q50 3 50 7V13H27ZM1 27Q1 23 5 23H11V43H5Q1 43 1 39Z"],
+        ["#55e4b7", "M14 22Q14 16 20 16H57Q63 16 63 22V48Q63 54 57 54H20Q14 54 14 48Z"],
+        ["#102b3b", "M32 27A5 5 0 1 1 22 27A5 5 0 1 1 32 27M14 48L24 40Q26 38 28 40L33 44L47 33Q49 31 51 33L63 43V48Q63 54 57 54H20Q14 54 14 48Z"]
+      ]) {
+        const part = document.createElementNS(svg.namespaceURI, "path");
+        part.setAttribute("fill", fill);
+        part.setAttribute("d", d);
+        svg.append(part);
+      }
+      parent.append(svg);
+      return;
+    }
     const path = document.createElementNS(svg.namespaceURI, "path");
     path.setAttribute("d", icons[name]);
     svg.append(path);
@@ -54,20 +69,20 @@
   const toggle = control(document.body, "logo", "Activar o desactivar el visor en esta página", () => {
     enabled = !enabled;
     toggle.setAttribute("aria-pressed", String(enabled));
-    toggle.lastChild.textContent = enabled ? "Lupa" : "Activar Lupa";
+    toggle.lastChild.textContent = enabled ? "Simply Images" : "Activar Simply Images";
     if (!enabled) R.reset();
     else R.arrange();
-  }, "Lupa");
-  toggle.id = "lupa-switch";
+  }, "Simply Images");
+  toggle.id = "simply-images-switch";
   toggle.setAttribute("aria-pressed", "true");
 
   const dialog = el("dialog", document.body);
-  dialog.id = "lupa-view";
+  dialog.id = "simply-images-view";
   dialog.setAttribute("aria-label", "Visor de imágenes");
   const bar = el("div", dialog, "bar");
   const brand = el("div", bar, "brand");
   icon(brand, "logo");
-  el("strong", brand, "", "Lupa");
+  el("strong", brand, "", "Simply Images");
   const count = el("span", bar, "count");
   const zoomOut = control(bar, "minus", "Alejar (−)", () => zoom(scale / 1.4));
   const reset = el("button", bar, "reset");
@@ -293,7 +308,7 @@
     if (!e.isTrusted || !enabled || dialog.open || e.button !== 0 ||
         e.ctrlKey || e.shiftKey || e.metaKey || e.altKey || !R.active()) return;
     const target = e.target;
-    if (target.closest("button, [role=menuitem], [aria-haspopup=menu], #lupa-switch")) return;
+    if (target.closest("button, [role=menuitem], [aria-haspopup=menu], #simply-images-switch")) return;
     const tile = R.tileOf(target);
     const img = R.photo(tile);
     if (!img) return;

@@ -1,6 +1,6 @@
 "use strict";
 
-const LupaResults = (() => {
+const SimplyResults = (() => {
   function active() {
     const params = new URLSearchParams(location.search);
     return location.pathname === "/search" &&
@@ -92,31 +92,31 @@ const LupaResults = (() => {
   // for the grid. Mixed rows keep Google's layout and lazy loading.
   function arrange() {
     for (const extra of document.querySelectorAll(extras)) {
-      if (!extra.closest("header,nav,form") && !extra.hasAttribute("data-lupa-extra")) {
-        extra.setAttribute("data-lupa-extra", "");
+      if (!extra.closest("header,nav,form") && !extra.hasAttribute("data-simply-images-extra")) {
+        extra.setAttribute("data-simply-images-extra", "");
       }
     }
     const marks = [];
     for (const node of document.querySelectorAll(card + ", " + direct)) {
-      if (node.querySelector("[data-lupa-photo]")) continue;
+      if (node.querySelector("[data-simply-images-photo]")) continue;
       const img = photo(node);
       if (!img || tileOf(img) !== node) continue;
       marks.push([node, img]);
     }
     for (const [node, img] of marks) {
-      node.setAttribute("data-lupa-card", "");
-      img.setAttribute("data-lupa-photo", "");
+      node.setAttribute("data-simply-images-card", "");
+      img.setAttribute("data-simply-images-photo", "");
     }
-    const parents = new Set([...document.querySelectorAll("[data-lupa-card]")].map(n => n.parentElement));
+    const parents = new Set([...document.querySelectorAll("[data-simply-images-card]")].map(n => n.parentElement));
     for (const row of parents) {
-      const items = [...row.children].filter(n => !n.matches("script, style, [data-lupa-extra]"));
-      row.toggleAttribute("data-lupa-grid", items.length >= 3 && items.every(n => n.hasAttribute("data-lupa-card")));
+      const items = [...row.children].filter(n => !n.matches("script, style, [data-simply-images-extra]"));
+      row.toggleAttribute("data-simply-images-grid", items.length >= 3 && items.every(n => n.hasAttribute("data-simply-images-card")));
     }
   }
 
   function reset() {
     for (const key of ["grid", "card", "photo", "extra"]) {
-      const attr = "data-lupa-" + key;
+      const attr = "data-simply-images-" + key;
       document.querySelectorAll("[" + attr + "]").forEach(n => n.removeAttribute(attr));
     }
   }

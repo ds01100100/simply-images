@@ -67,7 +67,7 @@ def check(f, port):
         end = time.time() + timeout
         while not f.js('return ' + expr):
             if time.time() > end:
-                raise AssertionError((expr, f.js('return [document.title, location.host,document.images.length,document.querySelector("#lupa-view")?.innerText]')))
+                raise AssertionError((expr, f.js('return [document.title, location.host,document.images.length,document.querySelector("#simply-images-view")?.innerText]')))
             time.sleep(.08)
 
     def click(selector):
@@ -86,21 +86,25 @@ def check(f, port):
         assert f.js('return innerWidth') == size
 
     def layout():
-        test('[...document.querySelectorAll("#lupa-view button, #lupa-view a")].every(n=>{const b=n.getBoundingClientRect();return b.width===0||(b.x>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight&&b.height>=44&&b.width>=44)})')
+        test('[...document.querySelectorAll("#simply-images-view button, #simply-images-view a")].every(n=>{const b=n.getBoundingClientRect();return b.width===0||(b.x>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight&&b.height>=44&&b.width>=44)})')
         test('document.querySelector(".lp-footer").scrollWidth <= document.querySelector(".lp-footer").clientWidth')
 
     signed = len(sys.argv) == 3 and sys.argv[1] == '--firmado'
+    previous = ROOT/'dist/Lupa-1.0.0-firmada.xpi'
+    if signed and previous.is_file():
+        assert f.install(previous, temporary=False) == manifest['browser_specific_settings']['gecko']['id']
+        print('Testing upgrade from Lupa 1.0.0')
     installed = f.install(sys.argv[2] if signed else build(), temporary=not signed)
     assert installed == manifest['browser_specific_settings']['gecko']['id']
     print('Installed:', installed, 'signed' if signed else 'temporary')
     for query,host in [('q=prueba','www.google.com'), ('udm=20','www.google.es'),('udm=2','other.example'),('q=prueba&tbm=vid','www.google.com')]:
         load(query,host)
-        test('document.images.length===6 && !document.querySelector("#lupa-switch")')
+        test('document.images.length===6 && !document.querySelector("#simply-images-switch")')
     print('Ordinary searches and unrelated hosts excluded')
     width(1280)
     load('q=prueba&udm=2&hl=es')
-    test('document.querySelectorAll("[data-lupa-card]").length===6')
-    test('document.querySelector("main").hasAttribute("data-lupa-grid")')
+    test('document.querySelectorAll("[data-simply-images-card]").length===6')
+    test('document.querySelector("main").hasAttribute("data-simply-images-grid")')
     test('document.querySelector("aside").offsetWidth===0')
     assert not any(path.startswith('/foto') for path,_ in hits)
     click('main img')
@@ -110,6 +114,8 @@ def check(f, port):
     test('document.querySelector(".lp-footer .lp-external").href.endsWith("/origen")')
     test('new URL(document.querySelector(".lp-lens").href).searchParams.get("url").endsWith("/foto0")')
     layout()
+    test('document.querySelector(".lp-brand strong").textContent === "Simply Images"')
+    test('getComputedStyle(document.querySelector("dialog")).backgroundColor === "rgba(0, 0, 0, 0)"')
     f.screenshot(ROOT/'work/desktop.png')
     key('\ue014')
     test('document.querySelector(".lp-details").textContent.includes("640 × 960")')
@@ -130,16 +136,19 @@ def check(f, port):
     click('.lp-next')
     test('document.querySelector(".lp-open").hidden')
     key('\ue00c')
-    test('!document.querySelector("#lupa-view").open')
-    click('#lupa-switch')
-    test('!document.querySelector("[data-lupa-card]") && document.querySelector("aside").offsetWidth>0')
-    click('#lupa-switch')
-    test('!!document.querySelector("[data-lupa-card]")')
+    test('!document.querySelector("#simply-images-view").open')
+    test('getComputedStyle(document.body).filter === "none"')
+    click('#simply-images-switch')
+    test('!document.querySelector("[data-simply-images-card]") && document.querySelector("aside").offsetWidth>0')
+    click('#simply-images-switch')
+    test('!!document.querySelector("[data-simply-images-card]")')
     print('Navigation, zoom, fullscreen, fallback, switch OK')
     load('tbm=isch&q=prueba','www.google.es')
     width(360)
     click('main img')
-    test('document.querySelector("#lupa-view").open')
+    test('document.querySelector("#simply-images-view").open')
+    f.js("document.body.style.background='#101823'")
+    test('getComputedStyle(document.body).filter.includes("blur")')
     layout()
     f.screenshot(ROOT/'work/mobile.png')
     width(320)
@@ -158,14 +167,14 @@ def check(f, port):
     layout()
     f.screenshot(ROOT/'work/narrow.png')
     click('.lp-close')
-    f.js('const n=document.querySelector("main > div").cloneNode(true);n.removeAttribute("data-lupa-card");n.querySelector("img").removeAttribute("data-lupa-photo");document.querySelector("main").append(n)')
-    test('document.querySelectorAll("[data-lupa-card]").length===7')
+    f.js('const n=document.querySelector("main > div").cloneNode(true);n.removeAttribute("data-simply-images-card");n.querySelector("img").removeAttribute("data-simply-images-photo");document.querySelector("main").append(n)')
+    test('document.querySelectorAll("[data-simply-images-card]").length===7')
     click('main > div:last-child img')
     test('document.querySelector(".lp-count").textContent === "7 / 7"')
     test('document.querySelector(".lp-next").disabled')
     click('.lp-close')
     f.js('history.pushState(null,"","/search?q=otra");document.body.append(document.createElement("br"))')
-    test('document.querySelector("#lupa-switch").hidden && !document.querySelector("[data-lupa-card]")')
+    test('document.querySelector("#simply-images-switch").hidden && !document.querySelector("[data-simply-images-card]")')
     print('Narrow viewports, swipe and dynamic results OK')
 
 
@@ -186,7 +195,7 @@ if __name__ == '__main__':
                 with Firefox(profile) as restarted:
                     restarted.goto(f'https://www.google.com:{srv.server_port}/search?q=prueba&udm=2')
                     for _ in range(40):
-                        if restarted.js('return document.querySelectorAll("[data-lupa-card]").length === 6'):
+                        if restarted.js('return document.querySelectorAll("[data-simply-images-card]").length === 6'):
                             break
                         time.sleep(.1)
                     else:
