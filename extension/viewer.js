@@ -12,9 +12,10 @@
   const icons = {
     previous: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", close: "M6 6l12 12M6 18L18 6",
     plus: "M5 12h14M12 5v14", minus: "M5 12h14",
-    full: "M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5",
+    full: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
     exit: "M8 4v5H3M21 9h-5V4M16 20v-5h5M3 15h5v5",
     info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v5m0-9v.3",
+    open: "M5 12H19M12 5l7 7-7 7",
     external: "M14 4h6v6M20 4l-9 9M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4",
     link: "M10 14l4-4M7 11l-2 2a4.25 4.25 0 0 0 6 6l2-2M11 7l2-2a4.25 4.25 0 0 1 6 6l-2 2",
     lens: "M4 10V7a2 2 0 0 1 2-2h3l1-2h4l1 2h3a2 2 0 0 1 2 2v3M4 14v4a2 2 0 0 0 2 2h4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M18 18h2v2h-2z",
@@ -88,11 +89,14 @@
   const brand = el("div", bar, "brand");
   icon(brand, "logo");
   const count = el("span", bar, "count");
-  const zoomOut = control(bar, "minus", "Alejar (−)", () => zoom(scale / 1.4));
-  const reset = el("button", bar, "reset");
+  const zoomGroup = el("div", bar, "zoom");
+  zoomGroup.setAttribute("role", "group");
+  zoomGroup.setAttribute("aria-label", "Zoom");
+  const zoomOut = control(zoomGroup, "minus", "Alejar (−)", () => zoom(scale / 1.4));
+  const reset = el("button", zoomGroup, "reset");
   reset.title = "Ajustar a la ventana (0)";
   reset.onclick = () => zoom(1);
-  const zoomIn = control(bar, "plus", "Acercar (+)", () => zoom(scale * 1.4));
+  const zoomIn = control(zoomGroup, "plus", "Acercar (+)", () => zoom(scale * 1.4));
   const info = control(bar, "info", "Mostrar u ocultar detalles (I)", details);
   info.setAttribute("aria-pressed", "true");
   const full = control(bar, "full", "Pantalla completa (F)", fullscreen);
@@ -118,8 +122,7 @@
   });
   const lens = control(actions, "lens", "Buscar por imagen en Google Lens");
   const source = control(actions, "external", "Visitar la página de origen", null, "Visitar");
-  const openImage = control(actions, "external", "Abrir imagen en otra pestaña", null, "Abrir imagen");
-  openImage.className = "lp-open";
+  const openImage = control(actions, "open", "Abrir imagen en otra pestaña", null, "Abrir imagen");
   const toast = el("div", dialog, "toast");
   toast.setAttribute("role", "status");
 
@@ -260,7 +263,7 @@
       else { ownFullscreen = true; await document.documentElement.requestFullscreen(); }
     } catch {
       ownFullscreen = false;
-      notify("Usa F11 para la pantalla completa de Firefox.");
+      notify("Usa F11 para la pantalla completa del navegador.");
     }
   }
   document.addEventListener("fullscreenchange", () => {

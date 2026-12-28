@@ -94,6 +94,17 @@ def check(f, port):
         assert f.js('return innerWidth') == size
 
     def layout():
+        test("""(() => {
+            const bar = document.querySelector('.lp-footer');
+            const b = bar.getBoundingClientRect(), a = bar.querySelector('.lp-open').getBoundingClientRect();
+            const top = getComputedStyle(bar).flexDirection === 'column'
+                ? bar.querySelector('.lp-meta').getBoundingClientRect().bottom : b.top + bar.clientTop;
+            const gaps = [a.top - top, b.right - a.right - bar.clientLeft, b.bottom - a.bottom - bar.clientTop];
+            return Math.max(...gaps) - Math.min(...gaps) < 0.5;
+        })()""")
+        test('getComputedStyle(document.querySelector(".lp-open")).backgroundColor === (matchMedia("(prefers-color-scheme: dark)").matches ? "rgb(112, 223, 186)" : "rgb(0, 107, 85)")')
+        test('document.querySelector(".lp-zoom").getAttribute("role") === "group"')
+        test('document.querySelector(".lp-actions").scrollWidth <= document.querySelector(".lp-actions").clientWidth')
         test('document.querySelector(".lp-brand svg").getBoundingClientRect().width > 0')
         test('document.querySelector(".lp-bar").scrollWidth <= document.querySelector(".lp-bar").clientWidth')
         test('[...document.querySelectorAll("#simply-images-view button, #simply-images-view a")].every(n=>{const b=n.getBoundingClientRect();return b.width===0||(b.x>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight&&b.height>=(matchMedia("(min-width:761px) and (not (pointer:coarse))").matches?34:44)&&b.width>=36)})')
@@ -101,9 +112,18 @@ def check(f, port):
 
     signed = len(sys.argv) == 3 and sys.argv[1] == '--firmado'
     assert manifest['browser_specific_settings']['gecko']['id'] == 'simply-images@ds01100100.github.io'
+    previous = ROOT / 'dist/Simply-Images-1.0.2-firmada.xpi'
+    upgrade = signed and previous.is_file() and manifest['version'] == '1.0.3'
+    if upgrade:
+        assert f.install(previous, temporary=False) == manifest['browser_specific_settings']['gecko']['id']
+        load('q=prueba&udm=2')
+        test('document.querySelector("#simply-images-view") && !document.querySelector(".lp-zoom")')
     installed = f.install(sys.argv[2] if signed else build(), temporary=not signed)
     assert installed == manifest['browser_specific_settings']['gecko']['id']
     print('Installed:', installed, 'signed' if signed else 'temporary')
+    if upgrade:
+        test('document.querySelectorAll("#simply-images-switch").length === 1 && document.querySelectorAll("#simply-images-view").length === 1 && !!document.querySelector(".lp-zoom")')
+        print('Signed upgrade 1.0.2 to 1.0.3 OK with an open tab')
     for query,host in [('q=prueba','www.google.com'), ('udm=20','www.google.es'),('udm=2','other.example'),('q=prueba&tbm=vid','www.google.com')]:
         load(query,host)
         test('document.images.length===6 && !document.querySelector("#simply-images-switch")')

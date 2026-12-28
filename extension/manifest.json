@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Simply Images",
   "description": "Abre fotos de Google Imágenes en grande y recorre los resultados con las flechas. Sin precargas ni seguimiento.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "icons": { "48": "icon.svg", "96": "icon.svg" },
   "browser_specific_settings": {
     "gecko": {
