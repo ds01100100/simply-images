@@ -28,7 +28,12 @@ Funciona en los resultados de imágenes de www.google.com y www.google.es. Al se
 
 Proyecto independiente de código abierto, sin afiliación con Google o Mozilla.
 
-**1.1.0** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0-chrome.zip) · [Firefox (XPI temporal)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0.xpi) · [Política de privacidad](https://ds01100100.github.io/simply-images/privacy/)
+## Instalación desde las tiendas oficiales
+
+- **Firefox Add-ons** · Próximamente
+- **Chrome Web Store** · Próximamente
+
+Mientras tanto, puedes usar la [instalación manual](#instalación-manual).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/desktop-dark.png">
@@ -37,7 +42,9 @@ Proyecto independiente de código abierto, sin afiliación con Google o Mozilla.
 
 *Capturas con resultados simulados · [Firefox en modo claro](docs/desktop.png) · [Chrome en modo oscuro](docs/desktop-dark.png) · [Ventana estrecha](docs/narrow.png)*
 
-## Instalación y actualizaciones
+## Instalación manual
+
+**1.1.0** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0-chrome.zip) · [Firefox (XPI temporal)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0.xpi) · [Política de privacidad](https://ds01100100.github.io/simply-images/privacy/)
 
 ### Firefox
 

@@ -28,7 +28,12 @@ Works on image results at www.google.com and www.google.es. Selecting a photo as
 
 An independent open-source project, unaffiliated with Google or Mozilla.
 
-**1.1.0** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0-chrome.zip) · [Firefox (temporary XPI)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0.xpi) · [Privacy policy](https://ds01100100.github.io/simply-images/privacy/)
+## Install from the official stores
+
+- **Firefox Add-ons** · Coming soon
+- **Chrome Web Store** · Coming soon
+
+In the meantime, follow the [manual installation instructions](#manual-installation).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/desktop-dark.png">
@@ -37,7 +42,9 @@ An independent open-source project, unaffiliated with Google or Mozilla.
 
 *Simulated results · [Firefox in light mode](docs/desktop.png) · [Chrome in dark mode](docs/desktop-dark.png) · [Narrow window](docs/narrow.png)*
 
-## Install or update
+## Manual installation
+
+**1.1.0** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0-chrome.zip) · [Firefox (temporary XPI)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0.xpi) · [Privacy policy](https://ds01100100.github.io/simply-images/privacy/)
 
 ### Firefox
 
