@@ -18,6 +18,7 @@ El visor se adapta al tema claro u oscuro de tu navegador.
 
 - Recorre los resultados con ← y → o con los botones laterales.
 - Amplía con la rueda o con doble clic. Arrastra para explorar los detalles y pulsa 0 para ajustar la imagen.
+- Al ampliar, los controles que cubren la foto se ocultan tras 1,5 segundos de inactividad. Mueve el puntero o toca la pantalla para recuperarlos.
 - Pulsa F para ver a pantalla completa e I para mostrar u ocultar la información.
 - Copia el enlace, visita la página de origen o abre la imagen en otra pestaña.
 - Pulsa Esc o haz clic en el fondo para volver al mosaico.
@@ -44,11 +45,11 @@ También puedes consultar las [instrucciones de instalación manual](#instalaci�
 
 ## Instalación manual
 
-**1.1.0** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0-chrome.zip) · [Firefox (XPI temporal)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0.xpi) · [Política de privacidad](https://ds01100100.github.io/simply-images/privacy/)
+**1.2.1** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1-chrome.zip) · [Firefox (XPI temporal)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1.xpi) · [Política de privacidad](https://ds01100100.github.io/simply-images/privacy/)
 
 ### Firefox
 
-El XPI de GitHub para la 1.1.0 está sin firmar. Para probarlo, abre `about:debugging#/runtime/this-firefox`, pulsa **Cargar complemento temporal…** y selecciona el XPI. La instalación termina al reiniciar Firefox.
+El XPI de GitHub para la 1.2.1 está sin firmar. Para probarlo, abre `about:debugging#/runtime/this-firefox`, pulsa **Cargar complemento temporal…** y selecciona el XPI. La instalación termina al reiniciar Firefox.
 
 Para instalar una versión permanente, descarga la [1.0.3 firmada](https://github.com/ds01100100/simply-images/releases/tag/v1.0.3) desde GitHub y usa **Instalar complemento desde archivo…** en `about:addons`.
 

@@ -18,6 +18,7 @@ The viewer follows your browser’s light or dark theme. The controls are in Spa
 
 - Browse with ← and → or the side buttons.
 - Zoom with the wheel or a double-click. Drag to explore details and press 0 to fit the image.
+- When zoomed in, controls covering the photo fade out after 1.5 seconds of inactivity. Move the pointer or tap the screen to bring them back.
 - Press F for full screen and I to show or hide image information.
 - Copy the link, visit the source page or open the image in another tab.
 - Press Esc or click the background to return to the grid.
@@ -44,11 +45,11 @@ You can also follow the [manual installation instructions](#manual-installation)
 
 ## Manual installation
 
-**1.1.0** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0-chrome.zip) · [Firefox (temporary XPI)](https://github.com/ds01100100/simply-images/releases/download/v1.1.0/Simply-Images-1.1.0.xpi) · [Privacy policy](https://ds01100100.github.io/simply-images/privacy/)
+**1.2.1** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1-chrome.zip) · [Firefox (temporary XPI)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1.xpi) · [Privacy policy](https://ds01100100.github.io/simply-images/privacy/)
 
 ### Firefox
 
-The 1.1.0 XPI on GitHub is unsigned. Open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on…** and choose the XPI. This installation ends when Firefox restarts.
+The 1.2.1 XPI on GitHub is unsigned. Open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on…** and choose the XPI. This installation ends when Firefox restarts.
 
 For a permanent installation, download the [signed 1.0.3 release](https://github.com/ds01100100/simply-images/releases/tag/v1.0.3) from GitHub and select **Install Add-on From File…** in `about:addons`.
 
