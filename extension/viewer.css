@@ -342,7 +342,7 @@ body:has(> #simply-images-view:modal) { filter: blur(16px) saturate(112%); }
   #simply-images-view .lp-meta { width: auto; }
 }
 
-/* Pie en dos filas: radio del botón, relleno y borde exterior. */
+/* Pie en dos filas: radio del botón más la separación interior. */
 @media (max-width: 760px) and ((width < 560px) or (height > 480px)) {
-  #simply-images-view :is(.lp-bar, .lp-footer) { border-radius: calc(22px + 8px + 1px); }
+  #simply-images-view :is(.lp-bar, .lp-footer) { border-radius: calc(22px + 8px); }
 }
