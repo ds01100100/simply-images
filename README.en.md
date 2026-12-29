@@ -30,10 +30,10 @@ An independent open-source project, unaffiliated with Google or Mozilla.
 
 ## Install from the official stores
 
+- **Chrome** · [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/simply-images/ikddahlpfddmblmghhgcgfnbcfpeiokj)
 - **Firefox Add-ons** · Coming soon
-- **Chrome Web Store** · Coming soon
 
-In the meantime, follow the [manual installation instructions](#manual-installation).
+You can also follow the [manual installation instructions](#manual-installation).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/desktop-dark.png">
