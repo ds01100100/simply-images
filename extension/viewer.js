@@ -155,6 +155,32 @@
     stage.style.padding = inset.map(n => n + "px").join(" ");
   }
 
+  const overlays = [bar, footer, prev, next];
+  let idleTimer;
+
+  function hideOverlaps() {
+    const photo = image.getBoundingClientRect();
+    for (const control of overlays) {
+      if (control.hidden) continue;
+      const rect = control.getBoundingClientRect();
+      const overlaps = photo.left < rect.right && photo.right > rect.left &&
+        photo.top < rect.bottom && photo.bottom > rect.top;
+      control.classList.toggle("lp-idle", overlaps);
+    }
+  }
+
+  function wakeControls() {
+    clearTimeout(idleTimer);
+    for (const control of overlays) control.classList.remove("lp-idle");
+    if (scale > 1 && dialog.open && !dialog.inert) {
+      idleTimer = setTimeout(hideOverlaps, 1500);
+    }
+  }
+
+  dialog.addEventListener("pointermove", wakeControls);
+  dialog.addEventListener("pointerup", wakeControls);
+  dialog.addEventListener("focusin", wakeControls);
+
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let opening;
   const collapsed = { opacity: 0, transform: "scale(0.94)" };
@@ -177,6 +203,7 @@
     const fit = Math.min(frame.clientWidth, frame.clientHeight * aspect);
     const start = displayedScale;
     scale = Math.max(1, Math.min(6, value));
+    wakeControls();
     zoomOut.disabled = scale <= 1;
     zoomIn.disabled = scale >= 6;
     reset.textContent = Math.round(scale * 100) + "%";
@@ -303,6 +330,7 @@
   async function finish() {
     if (!dialog.open || dialog.inert) return;
     dialog.inert = true;
+    clearTimeout(idleTimer);
     clearTimeout(closeTimer);
     drag = null;
     ++serial;
@@ -378,7 +406,10 @@
   stage.addEventListener("pointerdown", e => {
     if (e.button !== 0 || !e.isPrimary) return;
     if (displayedScale !== scale) layoutImage(displayedScale);
-    drag = { x: e.clientX, y: e.clientY, left: stage.scrollLeft, top: stage.scrollTop, blank: e.target === stage };
+    const reveal = e.pointerType === "touch" && overlays.some(c => c.classList.contains("lp-idle"));
+    wakeControls();
+    drag = { x: e.clientX, y: e.clientY, left: stage.scrollLeft, top: stage.scrollTop,
+      blank: e.target === stage, reveal };
     stage.setPointerCapture(e.pointerId);
   });
   stage.addEventListener("pointermove", e => {
@@ -392,10 +423,10 @@
   stage.addEventListener("pointerup", e => {
     if (!drag || !e.isPrimary) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    const { blank, moved } = drag;
+    const { blank, moved, reveal } = drag;
     drag = null;
     if (scale === 1 && Math.abs(dx) > 55 && Math.abs(dx) > 1.5 * Math.abs(dy)) move(dx > 0 ? -1 : 1);
-    else if (!moved && Math.hypot(dx, dy) < 5) {
+    else if (!reveal && !moved && Math.hypot(dx, dy) < 5) {
       if (blank) finish();
       else closeTimer = setTimeout(finish, 350);
     }
@@ -403,6 +434,7 @@
 
   window.addEventListener("keydown", e => {
     if (!dialog.open || dialog.inert || e.ctrlKey || e.metaKey || e.altKey) return;
+    wakeControls();
     const actions = new Map([
       ["escape", finish], ["arrowleft", () => move(-1)], ["arrowright", () => move(1)],
       ["i", details], ["f", fullscreen], ["+", () => zoom(scale * 1.4)],
