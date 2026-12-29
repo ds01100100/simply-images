@@ -103,7 +103,8 @@
   const close = control(bar, "close", "Cerrar (Esc)", finish);
 
   const canvas = el("div", dialog, "canvas");
-  const stage = el("div", canvas, "stage");
+  const frame = el("div", canvas, "frame");
+  const stage = el("div", frame, "stage");
   const prev = control(canvas, "previous", "Anterior (←)", () => move(-1));
   const next = control(canvas, "next", "Siguiente (→)", () => move(1));
   const footer = el("div", dialog, "footer");
@@ -145,22 +146,71 @@
     copy.hidden = !url;
   }
 
-  function zoom(value, x = stage.clientWidth / 2, y = stage.clientHeight / 2) {
+  // Permite arrastrar los extremos de la foto fuera de las barras del visor.
+  function extendImage(box) {
+    const bounds = dialog.getBoundingClientRect();
+    const left = box.left - bounds.left, top = box.top - bounds.top;
+    const inset = [top, bounds.right - box.right, bounds.bottom - box.bottom, left];
+    frame.style.setProperty("--lp-inset", inset.map(n => -n + "px").join(" "));
+    stage.style.padding = inset.map(n => n + "px").join(" ");
+  }
+
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let opening;
+  const collapsed = { opacity: 0, transform: "scale(0.94)" };
+  let displayedScale = 1, zoomFrame = 0, lastDraw = 0, slide;
+
+  function zoom(value, x = frame.clientWidth / 2, y = frame.clientHeight / 2, animate = true) {
+    // Las ráfagas de rueda pueden llegar antes de cada fotograma.
+    const begin = zoomFrame ? lastDraw : performance.now();
+    cancelAnimationFrame(zoomFrame);
+    zoomFrame = 0;
+    if (animate) {
+      opening?.cancel();
+      slide?.cancel();
+    }
     const old = image.getBoundingClientRect();
-    const box = stage.getBoundingClientRect();
+    const box = frame.getBoundingClientRect();
     const fx = (box.left + x - old.left) / (old.width || 1);
     const fy = (box.top + y - old.top) / (old.height || 1);
-    scale = Math.max(1, Math.min(6, value));
     const aspect = (image.naturalWidth || 1) / (image.naturalHeight || 1);
-    const w = Math.min(stage.clientWidth, stage.clientHeight * aspect) * scale;
-    image.style.width = w + "px";
-    image.style.height = w / aspect + "px";
-    stage.scrollLeft = w * fx - x;
-    stage.scrollTop = w / aspect * fy - y;
-    stage.classList.toggle("lp-zoomed", scale > 1);
+    const fit = Math.min(frame.clientWidth, frame.clientHeight * aspect);
+    const start = displayedScale;
+    scale = Math.max(1, Math.min(6, value));
     zoomOut.disabled = scale <= 1;
     zoomIn.disabled = scale >= 6;
     reset.textContent = Math.round(scale * 100) + "%";
+
+    // Conserva el punto de la foto bajo el cursor durante todo el gesto.
+    function draw(size) {
+      displayedScale = size;
+      const w = fit * size;
+      stage.classList.toggle("lp-zoomed", size > 1);
+      if (size > 1) extendImage(box);
+      else stage.style.padding = "";
+      image.style.width = w + "px";
+      image.style.height = w / aspect + "px";
+      stage.scrollLeft = w * fx - x;
+      stage.scrollTop = w / aspect * fy - y;
+    }
+
+    if (!animate || reducedMotion.matches || start === scale) return draw(scale);
+    lastDraw = begin;
+    function step(now) {
+      const t = Math.max(0, (now - begin) / 200);
+      lastDraw = now;
+      if (t >= 1) {
+        zoomFrame = 0;
+        return draw(scale);
+      }
+      draw(scale + (start - scale) * (1 - t) ** 3);
+      zoomFrame = requestAnimationFrame(step);
+    }
+    zoomFrame = requestAnimationFrame(step);
+  }
+
+  function layoutImage(value) {
+    zoom(value, undefined, undefined, false);
   }
 
   function show(tile, list) {
@@ -180,6 +230,11 @@
     if (!dialog.open) {
       dialog.showModal();
       close.focus({ preventScroll: true });
+      if (!reducedMotion.matches) {
+        opening = dialog.animate([collapsed, { opacity: 1, transform: "scale(1)" }], {
+          duration: 300, easing: "cubic-bezier(0.05, 0.7, 0.1, 1)"
+        });
+      }
     }
     // Draw the existing thumbnail while the chosen original loads.
     const preview = new Image();
@@ -190,8 +245,8 @@
     if (image) image.removeAttribute("src");
     stage.replaceChildren(preview);
     image = preview;
-    image.onload = () => { if (image === preview) zoom(1); };
-    zoom(1);
+    image.onload = () => { if (image === preview) layoutImage(scale); };
+    layoutImage(1);
     if (!data.original) R.reveal(tile);
 
     function resolve(attempt) {
@@ -219,7 +274,7 @@
         stage.replaceChildren(large);
         image = large;
         status.textContent = large.naturalWidth + " × " + large.naturalHeight;
-        zoom(1);
+        layoutImage(scale);
       };
       large.onerror = () => {
         if (token !== serial) return;
@@ -236,16 +291,40 @@
   function move(delta) {
     const list = R.tiles();
     const idx = list.indexOf(current);
-    if (idx >= 0 && list[idx + delta]) show(list[idx + delta], list);
+    if (idx < 0 || !list[idx + delta]) return;
+    slide?.cancel();
+    show(list[idx + delta], list);
+    if (reducedMotion.matches) return;
+    slide = stage.animate([
+      { opacity: 0, transform: `translateX(${delta * 30}px)` },
+      { opacity: 1, transform: "translateX(0)" }
+    ], { duration: 250, easing: "cubic-bezier(0.2, 0, 0, 1)" });
   }
-  function finish() {
-    if (!dialog.open) return;
+  async function finish() {
+    if (!dialog.open || dialog.inert) return;
+    dialog.inert = true;
     clearTimeout(closeTimer);
     drag = null;
     ++serial;
     clearTimeout(retry);
     if (ownFullscreen && document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+    cancelAnimationFrame(zoomFrame);
+    zoomFrame = 0;
+    if (!reducedMotion.matches && !document.hidden) {
+      // Si se cierra durante la entrada, continúa desde la escala y opacidad actuales.
+      const style = getComputedStyle(dialog);
+      const from = { opacity: style.opacity, transform: style.transform };
+      opening?.cancel();
+      const exit = dialog.animate([from, collapsed], {
+        duration: 150, easing: "cubic-bezier(0.3, 0, 0.8, 0.15)", fill: "forwards"
+      });
+      await exit.finished.catch(() => {});
+      exit.cancel();
+    }
+    opening?.cancel();
+    slide?.cancel();
     dialog.close();
+    dialog.inert = false;
     if (pending) pending.removeAttribute("src");
     pending = null;
     stage.replaceChildren();
@@ -273,13 +352,16 @@
     full.title = on ? "Salir de pantalla completa (F)" : "Pantalla completa (F)";
     full.setAttribute("aria-label", full.title);
   });
-  new ResizeObserver(() => { if (dialog.open && image) zoom(scale); }).observe(stage);
+  new ResizeObserver(() => { if (dialog.open && !dialog.inert && image) layoutImage(scale); }).observe(frame);
   dialog.addEventListener("cancel", e => { e.preventDefault(); finish(); });
   stage.addEventListener("wheel", e => {
     if (e.ctrlKey || !e.deltaY) return;
     e.preventDefault();
-    const b = stage.getBoundingClientRect();
-    zoom(scale * (e.deltaY > 0 ? 1/1.2 : 1.2), e.clientX - b.left, e.clientY - b.top);
+    opening?.cancel();
+    const b = frame.getBoundingClientRect();
+    const pixels = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 100 : 1);
+    const steps = Math.max(-1, Math.min(1, pixels / 100));
+    zoom(scale * 1.2 ** -steps, e.clientX - b.left, e.clientY - b.top);
   }, { passive: false });
   let drag, closeTimer;
   // El escenario captura el puntero para distinguir clics de gestos.
@@ -295,6 +377,7 @@
   });
   stage.addEventListener("pointerdown", e => {
     if (e.button !== 0 || !e.isPrimary) return;
+    if (displayedScale !== scale) layoutImage(displayedScale);
     drag = { x: e.clientX, y: e.clientY, left: stage.scrollLeft, top: stage.scrollTop, blank: e.target === stage };
     stage.setPointerCapture(e.pointerId);
   });
@@ -319,7 +402,7 @@
   });
 
   window.addEventListener("keydown", e => {
-    if (!dialog.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!dialog.open || dialog.inert || e.ctrlKey || e.metaKey || e.altKey) return;
     const actions = new Map([
       ["escape", finish], ["arrowleft", () => move(-1)], ["arrowright", () => move(1)],
       ["i", details], ["f", fullscreen], ["+", () => zoom(scale * 1.4)],
