@@ -85,6 +85,32 @@ La extensión conserva la disposición de Google en grupos mixtos. Si Google no 
 - Simply Images no precarga originales al pasar el ratón. Al abrir una foto, el navegador pide la imagen HTTPS al servidor de origen sin enviar la cabecera de referencia. El servidor puede ver tu IP y se aplican las políticas de cookies del navegador. Esta carga ordinaria de una imagen no otorga a la extensión acceso a otras páginas.
 - Los diseños de Google cambian. Si un resultado no se reconoce, usa **Simply Images** para desactivar el visor o recarga la búsqueda.
 
+## Historial de cambios
+
+### 1.2.1 · 29/12/2026
+
+- Zoom más fluido y preciso.
+- Animaciones de apertura, cierre y navegación inspiradas en Material 3.
+- Ocultación automática de los controles durante el zoom tras 1,5 segundos de inactividad.
+- Mejoras visuales en ventanas estrechas y compatibilidad con movimiento reducido.
+
+<details>
+<summary><strong>Versiones anteriores</strong></summary>
+
+### 1.1.0 · 28/12/2026
+
+- Nueva identidad visual de Simply Images.
+- Compatibilidad con Chrome y Firefox.
+- Rediseño del visor con temas claro y oscuro, fondo desenfocado y controles flotantes.
+- Documentación en español e inglés.
+
+### 1.0.0 · 26/12/2026
+
+- Primera versión para Firefox, originalmente llamada Lupa.
+- Visor de imágenes con navegación, zoom y pantalla completa.
+
+</details>
+
 ## Proyecto
 
 [Desarrollo, pruebas y firma](docs/desarrollo.md) · [Licencia MIT](LICENSE)

@@ -79,4 +79,32 @@ The viewer only runs on HTTPS image searches at `www.google.com/search` and `www
 
 Opening a photo requests the HTTPS original without a referrer. The source server can see your IP and browser cookie policies apply. Hovering does not preload originals. Clicking Lens sends the image URL to Google Lens.
 
+## Changelog
+
+### 1.2.1 · December 29, 2026
+
+- Smoother, more precise zoom.
+- Material 3 animations for opening and closing the viewer and switching images.
+- When zoomed in, controls covering the image hide automatically after 1.5 seconds of inactivity.
+- Improved layout in narrow windows and support for reduced motion.
+
+<details>
+<summary><strong>Previous versions</strong></summary>
+
+### 1.1.0 · December 28, 2026
+
+- New visual identity for Simply Images.
+- Support for Chrome and Firefox.
+- Redesigned viewer with light and dark themes, a blurred background and floating controls.
+- Documentation in English and Spanish.
+
+### 1.0.0 · December 26, 2026
+
+- First Firefox release, originally called Lupa.
+- Image viewer with navigation, zoom and full-screen mode.
+
+</details>
+
+## Project
+
 [Development and signing (Spanish)](docs/desarrollo.md) · [MIT license](LICENSE)
