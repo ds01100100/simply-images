@@ -43,15 +43,16 @@ También puedes consultar las [instrucciones de instalación manual](#instalaci�
 
 *Capturas con resultados simulados · [Firefox en modo claro](docs/desktop.png) · [Chrome en modo oscuro](docs/desktop-dark.png) · [Ventana estrecha](docs/narrow.png)*
 
-## Instalación manual
+<a name="instalación-manual"></a>
+
+<details>
+<summary><strong>Instalación manual</strong></summary>
 
 **1.2.1** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1-chrome.zip) · [Firefox (XPI firmado)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1.xpi) · [Política de privacidad](https://ds01100100.github.io/simply-images/privacy/)
 
 ### Firefox
 
 Descarga `Simply-Images-1.2.1.xpi`, abre `about:addons` en Firefox y pulsa el engranaje. Elige **Instalar complemento desde archivo…**, selecciona el XPI y pulsa **Añadir**. Mozilla ha firmado el paquete y la extensión permanece instalada al reiniciar Firefox.
-
-Para instalar una versión permanente, descarga la [1.0.3 firmada](https://github.com/ds01100100/simply-images/releases/tag/v1.0.3) desde GitHub y usa **Instalar complemento desde archivo…** en `about:addons`.
 
 ### Chrome
 
@@ -60,6 +61,8 @@ Para instalar una versión permanente, descarga la [1.0.3 firmada](https://githu
 3. Selecciona la carpeta que contiene `manifest.json` y recarga las pestañas de Google Imágenes.
 
 Para actualizar, sustituye los archivos en esa misma carpeta y pulsa **Recargar** en la tarjeta de Simply Images.
+
+</details>
 
 ## Controles
 
@@ -78,12 +81,17 @@ Para actualizar, sustituye los archivos en esa misma carpeta y pulsa **Recargar*
 
 La extensión conserva la disposición de Google en grupos mixtos. Si Google no proporciona el enlace, es HTTP o el servidor rechaza la carga, se mantiene la miniatura con el aviso **Vista previa**. Si solo se ve la miniatura, el menú contextual copia o guarda esa resolución.
 
-## Privacidad
+<a name="privacidad"></a>
+
+<details>
+<summary><strong>Privacidad</strong></summary>
 
 - El manifiesto limita los scripts de contenido a rutas de búsqueda HTTPS en `www.google.com` y `www.google.es`. El código comprueba que la ruta sea `/search` y la búsqueda tenga `udm=2` o el parámetro antiguo `tbm=isch`. Firefox presenta los permisos por dominio.
 - Sin permisos generales de sitios, historial, cookies, almacenamiento, descargas ni portapapeles. Sin analítica, servidores propios, librerías externas ni procesos en segundo plano.
 - Simply Images no precarga originales al pasar el ratón. Al abrir una foto, el navegador pide la imagen HTTPS al servidor de origen sin enviar la cabecera de referencia. El servidor puede ver tu IP y se aplican las políticas de cookies del navegador. Esta carga ordinaria de una imagen no otorga a la extensión acceso a otras páginas.
 - Los diseños de Google cambian. Si un resultado no se reconoce, usa **Simply Images** para desactivar el visor o recarga la búsqueda.
+
+</details>
 
 ## Historial de cambios
 

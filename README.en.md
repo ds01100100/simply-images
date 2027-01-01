@@ -43,7 +43,10 @@ You can also follow the [manual installation instructions](#manual-installation)
 
 *Simulated results · [Firefox in light mode](docs/desktop.png) · [Chrome in dark mode](docs/desktop-dark.png) · [Narrow window](docs/narrow.png)*
 
-## Manual installation
+<a name="manual-installation"></a>
+
+<details>
+<summary><strong>Manual installation</strong></summary>
 
 **1.2.1** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1-chrome.zip) · [Firefox (signed XPI)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1.xpi) · [Privacy policy](https://ds01100100.github.io/simply-images/privacy/)
 
@@ -51,13 +54,13 @@ You can also follow the [manual installation instructions](#manual-installation)
 
 Download `Simply-Images-1.2.1.xpi`, open `about:addons` in Firefox and click the gear icon. Choose **Install Add-on From File…**, select the XPI and click **Add**. Mozilla has signed the package and the extension stays installed after Firefox restarts.
 
-For a permanent installation, download the [signed 1.0.3 release](https://github.com/ds01100100/simply-images/releases/tag/v1.0.3) from GitHub and select **Install Add-on From File…** in `about:addons`.
-
 ### Chrome
 
 Extract the Chrome ZIP into a folder you can keep. Open `chrome://extensions/`, enable **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`. Reload Google Images.
 
 To update, replace the files in the same folder and click **Reload** on the Simply Images card.
+
+</details>
 
 ## Controls
 
@@ -73,11 +76,16 @@ To update, replace the files in the same folder and click **Reload** on the Simp
 
 **Abrir imagen** opens the original and **Visitar** opens its source page. If the original is unavailable or uses HTTP, **Vista previa** indicates that only the thumbnail is available.
 
-## Privacy
+<a name="privacy"></a>
+
+<details>
+<summary><strong>Privacy</strong></summary>
 
 The viewer only runs on HTTPS image searches at `www.google.com/search` and `www.google.es/search` with `udm=2` or `tbm=isch`. Firefox displays access by domain. The extension requests no history, cookie, storage, download or clipboard permissions. It has no analytics or background process.
 
 Opening a photo requests the HTTPS original without a referrer. The source server can see your IP and browser cookie policies apply. Hovering does not preload originals. Clicking Lens sends the image URL to Google Lens.
+
+</details>
 
 ## Changelog
 
