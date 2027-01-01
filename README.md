@@ -45,11 +45,11 @@ También puedes consultar las [instrucciones de instalación manual](#instalaci�
 
 ## Instalación manual
 
-**1.2.1** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1-chrome.zip) · [Firefox (XPI temporal)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1.xpi) · [Política de privacidad](https://ds01100100.github.io/simply-images/privacy/)
+**1.2.1** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1-chrome.zip) · [Firefox (XPI firmado)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1.xpi) · [Política de privacidad](https://ds01100100.github.io/simply-images/privacy/)
 
 ### Firefox
 
-El XPI de GitHub para la 1.2.1 está sin firmar. Para probarlo, abre `about:debugging#/runtime/this-firefox`, pulsa **Cargar complemento temporal…** y selecciona el XPI. La instalación termina al reiniciar Firefox.
+Descarga `Simply-Images-1.2.1.xpi`, abre `about:addons` en Firefox y pulsa el engranaje. Elige **Instalar complemento desde archivo…**, selecciona el XPI y pulsa **Añadir**. Mozilla ha firmado el paquete y la extensión permanece instalada al reiniciar Firefox.
 
 Para instalar una versión permanente, descarga la [1.0.3 firmada](https://github.com/ds01100100/simply-images/releases/tag/v1.0.3) desde GitHub y usa **Instalar complemento desde archivo…** en `about:addons`.
 
