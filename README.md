@@ -46,7 +46,7 @@ También puedes consultar las [instrucciones de instalación manual](#instalaci�
 <a name="instalación-manual"></a>
 
 <details>
-<summary><strong>Instalación manual</strong></summary>
+<summary><h2>Instalación manual</h2></summary>
 
 **1.2.1** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1-chrome.zip) · [Firefox (XPI firmado)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1.xpi) · [Política de privacidad](https://ds01100100.github.io/simply-images/privacy/)
 
@@ -84,7 +84,7 @@ La extensión conserva la disposición de Google en grupos mixtos. Si Google no 
 <a name="privacidad"></a>
 
 <details>
-<summary><strong>Privacidad</strong></summary>
+<summary><h2>Privacidad</h2></summary>
 
 - El manifiesto limita los scripts de contenido a rutas de búsqueda HTTPS en `www.google.com` y `www.google.es`. El código comprueba que la ruta sea `/search` y la búsqueda tenga `udm=2` o el parámetro antiguo `tbm=isch`. Firefox presenta los permisos por dominio.
 - Sin permisos generales de sitios, historial, cookies, almacenamiento, descargas ni portapapeles. Sin analítica, servidores propios, librerías externas ni procesos en segundo plano.

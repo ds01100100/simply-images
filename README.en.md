@@ -46,7 +46,7 @@ You can also follow the [manual installation instructions](#manual-installation)
 <a name="manual-installation"></a>
 
 <details>
-<summary><strong>Manual installation</strong></summary>
+<summary><h2>Manual installation</h2></summary>
 
 **1.2.1** · [Chrome (ZIP)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1-chrome.zip) · [Firefox (signed XPI)](https://github.com/ds01100100/simply-images/releases/download/v1.2.1/Simply-Images-1.2.1.xpi) · [Privacy policy](https://ds01100100.github.io/simply-images/privacy/)
 
@@ -79,7 +79,7 @@ To update, replace the files in the same folder and click **Reload** on the Simp
 <a name="privacy"></a>
 
 <details>
-<summary><strong>Privacy</strong></summary>
+<summary><h2>Privacy</h2></summary>
 
 The viewer only runs on HTTPS image searches at `www.google.com/search` and `www.google.es/search` with `udm=2` or `tbm=isch`. Firefox displays access by domain. The extension requests no history, cookie, storage, download or clipboard permissions. It has no analytics or background process.
 
