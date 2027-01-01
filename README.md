@@ -32,7 +32,7 @@ Proyecto independiente de código abierto, sin afiliación con Google o Mozilla.
 ## Instalación desde las tiendas oficiales
 
 - **Chrome** · [Instalar desde Chrome Web Store](https://chromewebstore.google.com/detail/simply-images/ikddahlpfddmblmghhgcgfnbcfpeiokj)
-- **Firefox Add-ons** · Próximamente
+- **Firefox** · [Instalar desde Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/simply-images/)
 
 También puedes consultar las [instrucciones de instalación manual](#instalación-manual).
 
